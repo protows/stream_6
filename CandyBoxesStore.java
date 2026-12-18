@@ -1,9 +1,11 @@
 package stream.v2.stream_v5;
+
 import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.List;
-public class Candy {
+
+class Candy {
     //название
     final String name;
     //производитель
@@ -28,7 +30,6 @@ public class Candy {
     }
 }
 
-
 class CandyBox {
     final String boxTitle;
     final List<Candy> candies;
@@ -36,17 +37,14 @@ class CandyBox {
 
     private static final List<String> prohibitedProducers = List.of("Рахат");
 
-    //добавьте конструктор
-    public CandyBox(String boxTitle, List<Candy> candies){
+    public CandyBox(String boxTitle, List<Candy> candies) {
         this.boxTitle = boxTitle;
         this.candies = List.copyOf(candies);
-        this.numberOfCandies = this.candies.size(); 
+        this.numberOfCandies = this.candies.size();
     }
 
     public static boolean isProducerAllowed(Candy candy) {
-        //добаьте тело метода
-         return !prohibitedProducers.contains(candy.producer);
-
+        return !prohibitedProducers.contains(candy.producer);
     }
 
     public void printContent() {
@@ -57,7 +55,7 @@ class CandyBox {
     }
 }
 
-class CandyBoxesStore {
+public class CandyBoxesStore {
     public static void main(String[] args) {
         Candy candy1 = new Candy("Рахат", "Рахат", 140, 4, Set.of("Рафаэлло", "Қарақұм"));
         Candy candy2 = new Candy("Шокобар", "Баян Сұлу", 160, 2, Set.of("Шоко", "Баян"));
@@ -66,14 +64,12 @@ class CandyBoxesStore {
 
         List<Candy> candies = List.of(candy1, candy2, candy3, candy4);
 
-        //добавьте код здесь
         List<Candy> candiesForBox = candies.stream()
-        .filter(CandyBox::isProducerAllowed)
-        .map(candy -> new Candy(candy.name, candy.producer, candy.price - 5,
-                candy.amountSold, candy.alternateNames))
-        .sorted(Candy::compareByName)
-        .collect(Collectors.toList());
-                
+                .filter(CandyBox::isProducerAllowed)
+                .map(candy -> new Candy(candy.name, candy.producer, candy.price - 5,
+                        candy.amountSold, candy.alternateNames))
+                .sorted(Candy::compareByName)
+                .collect(Collectors.toUnmodifiableList());
 
         CandyBox candyBox = new CandyBox("С Новым Годом", candiesForBox);
 
